@@ -7,14 +7,14 @@
     "ts-express-kit": "./dist/bin/cli.js"
   },
   "scripts": {
-    "build": "tsc",
-    "start": "node ./dist/src/server.js",
+    "build": "node initiate && tsc",
+    "start": "node initiate && node ./dist/src/server.js",
     "lint": "eslint src --ignore-path .eslintignore --ext .ts",
     "lint:fix": "npx eslint src --fix",
     "prettier": "prettier --ignore-path .gitignore --write \"./src/**/*.+(js|ts|json)\"",
     "prettier:fix": "npx prettier --write src",
     "docs:generate": "node scripts/postman-to-openapi.js",
-    "dev": "ts-node-dev --respawn --transpile-only ./src/server.ts",
+    "dev": "node initiate && ts-node-dev --respawn --transpile-only ./src/server.ts",
     "prod": "node ./dist/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
